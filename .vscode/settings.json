@@ -1,0 +1,18 @@
+{
+  // Use the backend virtualenv so imports (fastapi, pydantic, pdfplumber,
+  // python-docx, pytesseract, Pillow/PIL) resolve correctly during analysis.
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",
+  "python.analysis.extraPaths": ["${workspaceFolder}/backend"],
+
+  // Ruff is the project's Python linter (configured in backend/pyproject.toml).
+  // Disable Pylint to avoid redundant/false-positive diagnostics.
+  "pylint.enabled": false,
+  "ruff.enable": true,
+  "ruff.lint.enable": true,
+  "ruff.path": ["${workspaceFolder}/backend/.venv/bin/ruff"],
+  "ruff.interpreter": ["${workspaceFolder}/backend/.venv/bin/python"],
+
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ProfileBoost AI",
+  "version": "0.1.0",
+  "description": "Local-first AI recommendations to strengthen your professional profile. Works with LinkedIn; not affiliated with or endorsed by LinkedIn. Your data never leaves your machine.",
+  "permissions": ["activeTab", "scripting", "sidePanel", "tabs"],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open ProfileBoost AI"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

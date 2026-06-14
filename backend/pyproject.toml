@@ -1,0 +1,78 @@
+# setuptools < 78.1.1 has known CVEs (CVE-2024-6345 RCE, PYSEC-2025-49 ReDoS);
+# require a patched build backend.
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "profileboost-ai"
+version = "0.1.0"
+description = "Local-first AI engine for professional profile recommendations (works with LinkedIn)"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Shashank Gupta" }]
+# Bounded ranges (lower + upper) keep installs reproducible/auditable and stop a
+# fresh install from silently pulling a future major with new CVEs. Exact pins
+# for reproducible installs live in requirements.lock.
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.29,<1.0",
+    "pydantic>=2.6,<3.0",
+    "pydantic-settings>=2.2,<3.0",
+    "sqlmodel>=0.0.16,<0.1.0",
+    "python-multipart>=0.0.9,<0.1.0",
+    "pdfplumber>=0.11,<0.12",
+    "python-docx>=1.1,<2.0",
+    "pytesseract>=0.3.10,<0.4.0",
+    "Pillow>=12.2.0,<13.0",
+    "ollama>=0.2,<1.0",
+    "httpx>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.23,<1.0",
+    "ruff>=0.15,<1.0",
+    # PDF text extraction (pdfplumber) is read-only; reportlab generates the
+    # sample PDFs used by the ingestion tests. Dev-only — not shipped at runtime.
+    "reportlab>=4.0,<5.0",
+]
+# Optional: install only when using the AWS Bedrock provider
+# (pip install '.[bedrock]'). Kept out of the default deps so the local,
+# Ollama-only install stays lightweight.
+bedrock = [
+    "boto3>=1.34,<2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Curated, broadly-accepted rule set: pyflakes/pycodestyle errors + warnings,
+# import sorting, bugbear, pyupgrade, simplify, comprehensions, naming, Ruff-specific.
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "N", "RUF"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI uses callables in argument defaults by design (dependency injection,
+# multipart parsing). Treat them as immutable so B008 doesn't flag the idiom.
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.File",
+    "fastapi.Form",
+    "fastapi.Body",
+    "fastapi.Query",
+    "fastapi.Header",
+    "fastapi.Cookie",
+    "fastapi.Path",
+    "fastapi.Security",
+]

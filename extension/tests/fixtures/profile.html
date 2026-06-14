@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  Mirrors the *current* LinkedIn profile DOM: obfuscated hashed class names, no
+  stable element IDs, no JSON-LD, section titles only identifiable by their
+  visible <h2> text, and the screen-reader text duplication LinkedIn emits.
+-->
+<html>
+  <body>
+    <main>
+      <!-- Intro / top card: heading is the person's name, not a section label.
+           LinkedIn nests promo + analytics cards INSIDE this wrapper. -->
+      <section class="a8586893 _531150b7">
+        <h2 class="_0d982122 bac58943 _91d99d49">Shashank Gupta</h2>
+        <div class="_8e45287b">
+          <span aria-hidden="true">Backend Engineer at Acme | Python, AWS</span>
+          <span class="visually-hidden">Backend Engineer at Acme | Python, AWS</span>
+        </div>
+        <span class="_61ceefba">Bengaluru, Karnataka, India</span>
+        <span class="_57e16554">500+ connections</span>
+        <button class="_183fed99">Open to</button>
+
+        <!-- Nested promo/analytics cards that must NOT pollute the header -->
+        <section class="a8586893">
+          <h2 class="_0d982122 _9d966c78">Suggested for you</h2>
+          <span aria-hidden="true">Try Premium for free</span>
+        </section>
+        <section class="a8586893">
+          <h2 class="_0d982122 _9d966c78">Analytics</h2>
+          <span aria-hidden="true">231 profile views</span>
+        </section>
+      </section>
+
+      <section class="a8586893 _0a7f2291">
+        <h2 class="_0d982122 _9d966c78 cb81723c">About</h2>
+        <div class="_2884616a">
+          <span aria-hidden="true"
+            >Backend engineer with 8 years building scalable APIs in Python and
+            Go. I care about reliability and developer experience.</span
+          >
+          <span class="visually-hidden"
+            >Backend engineer with 8 years building scalable APIs in Python and
+            Go. I care about reliability and developer experience.</span
+          >
+        </div>
+        <button class="_76667aa3">…see more</button>
+      </section>
+
+      <section class="a8586893 _0a7f2291">
+        <h2 class="_0d982122 _9d966c78 cb81723c">Experience</h2>
+        <ul>
+          <li class="_125a45a0">
+            <span aria-hidden="true">Senior Backend Engineer</span>
+            <span class="visually-hidden">Senior Backend Engineer</span>
+            <span aria-hidden="true">Acme Corp · Full-time</span>
+            <span aria-hidden="true">Jan 2021 - Present · 4 yrs</span>
+          </li>
+          <li class="_125a45a0">
+            <span aria-hidden="true">Backend Engineer</span>
+            <span aria-hidden="true">Globex · Full-time</span>
+            <span aria-hidden="true">2018 - 2021 · 3 yrs</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="a8586893 _0a7f2291">
+        <h2 class="_0d982122 _9d966c78 cb81723c">Education</h2>
+        <ul>
+          <li>
+            <span aria-hidden="true">State University</span>
+            <span aria-hidden="true">B.S. Computer Science</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="a8586893 _0a7f2291">
+        <h2 class="_0d982122 _9d966c78 cb81723c">Skills (61)</h2>
+        <ul>
+          <li><span aria-hidden="true">Python</span></li>
+          <li><span aria-hidden="true">FastAPI</span></li>
+          <li><span aria-hidden="true">AWS</span></li>
+        </ul>
+      </section>
+
+      <section class="a8586893 _0a7f2291">
+        <h2 class="_0d982122 _9d966c78 cb81723c">
+          Licenses &amp; certifications (14)
+        </h2>
+        <ul>
+          <li><span aria-hidden="true">AWS Certified Solutions Architect</span></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
